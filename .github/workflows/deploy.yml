@@ -6,6 +6,8 @@ on:
       - main
 
 env:
+  GKE_CLUSTER: examen-cluster
+  GKE_ZONE: europe-west1-b
 
 jobs:
   deploy:
@@ -16,7 +18,7 @@ jobs:
     - name: Authenticate with Google Cloud
       uses: google-github-actions/auth@v2
       with:
-        credentials_json: 
+        credentials_json: ${{ secrets.GCP_SA_KEY }}
     - uses: "google-github-actions/setup-gcloud@v2"
       with:
         install_components: "gke-gcloud-auth-plugin"
